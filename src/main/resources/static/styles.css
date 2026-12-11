@@ -1,0 +1,682 @@
+
+/* =====================================
+   HIRETRACK - MODERN UI DESIGN
+===================================== */
+
+:root {
+    --primary: #4f46e5;
+    --primary-dark: #3730a3;
+    --navy: #111827;
+    --sidebar: #111827;
+    --muted: #94a3b8;
+    --line: #e5e7eb;
+    --bg: #f4f6fb;
+    --white: #ffffff;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --shadow: 0 8px 25px rgba(15, 23, 42, 0.05);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: #1e293b;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+}
+
+/* =====================================
+   MAIN LAYOUT
+===================================== */
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* =====================================
+   SIDEBAR
+===================================== */
+
+aside {
+    width: 250px;
+    min-height: 100vh;
+    background: var(--sidebar);
+    padding: 28px 18px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+aside h3 {
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: 800;
+    padding: 0 10px;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+}
+
+aside p {
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin: 38px 12px 12px;
+}
+
+.nav {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 13px 15px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #a1aab9;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 4px 0;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.nav:hover {
+    background: #1f2937;
+    color: #ffffff;
+    transform: translateX(3px);
+}
+
+.nav.active {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: white;
+    box-shadow: 0 5px 15px rgba(79, 70, 229, 0.25);
+}
+
+.sidefoot {
+    border-top: 1px solid #273244;
+    margin-top: auto;
+    padding: 20px 10px 5px;
+    color: #cbd5e1;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.sidefoot small {
+    color: #64748b;
+    font-weight: 400;
+}
+
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
+main {
+    min-width: 0;
+    flex: 1;
+    padding: 0 35px 25px;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    padding: 25px 0;
+    margin-bottom: 30px;
+}
+
+header small {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #94a3b8;
+    font-weight: 800;
+}
+
+header h1 {
+    font-size: 27px;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 5px 0 0;
+    letter-spacing: -0.7px;
+}
+
+.user {
+    border-radius: 30px;
+    background: #eef2ff;
+    color: #4338ca;
+    padding: 10px 17px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid #e0e7ff;
+}
+
+/* =====================================
+   PAGE INTRO
+===================================== */
+
+.intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.intro h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #172554;
+    margin: 0 0 7px;
+}
+
+.intro p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* =====================================
+   PANELS AND CARDS
+===================================== */
+
+.panel {
+    background: var(--white);
+    border: 1px solid #edf0f5;
+    border-radius: 15px;
+    padding: 24px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.25s ease;
+}
+
+.panel:hover {
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+}
+
+.panel h4 {
+    font-size: 16px;
+    font-weight: 800;
+    color: #172554;
+    margin: 0 0 20px;
+}
+
+/* =====================================
+   STATISTICS CARDS
+===================================== */
+
+.stat {
+    background: white;
+    border: 1px solid #edf0f5;
+    border-radius: 15px;
+    padding: 23px;
+    box-shadow: var(--shadow);
+    transition: all 0.25s ease;
+    height: 100%;
+}
+
+.stat:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(79, 70, 229, 0.10);
+}
+
+.stat small {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.stat strong {
+    display: block;
+    color: #172554;
+    font-size: 30px;
+    font-weight: 800;
+    margin-top: 12px;
+}
+
+/* =====================================
+   FORMS
+===================================== */
+
+label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+}
+
+.form-control,
+.form-select {
+    font-size: 13px;
+    border: 1px solid #dbe1ea;
+    border-radius: 9px;
+    padding: 11px 13px;
+    margin-top: 7px;
+    background-color: #ffffff;
+    transition: all 0.2s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.btn {
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 9px;
+    padding: 11px 17px;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    border: none;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.18);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #3730a3, #4f46e5);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px rgba(79, 70, 229, 0.25);
+}
+
+/* =====================================
+   TABLES
+===================================== */
+
+.table {
+    font-size: 12px;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.table th {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: #64748b;
+    background: #f8fafc;
+    font-weight: 800;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.table td,
+.table th {
+    padding: 15px 12px;
+    vertical-align: middle;
+}
+
+.table td {
+    color: #334155;
+    border-color: #f1f5f9;
+}
+
+.table tbody tr:hover {
+    background: #f8faff;
+}
+
+/* =====================================
+   STATUS LABELS
+===================================== */
+
+.pill {
+    display: inline-block;
+    background: #eef2ff;
+    color: #4338ca;
+    padding: 6px 11px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.pill.completed {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.pill.cancelled,
+.pill.rejected {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* =====================================
+   SEARCH
+===================================== */
+
+.search {
+    max-width: 320px;
+    margin-bottom: 18px;
+}
+
+/* =====================================
+   ALERTS
+===================================== */
+
+.alert {
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    text-align: center;
+    padding: 30px 10px;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 992px) {
+    aside {
+        width: 210px;
+    }
+
+    main {
+        padding: 0 20px 20px;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .layout {
+        display: block;
+    }
+
+    aside {
+        width: 100%;
+        min-height: auto;
+        padding: 15px;
+    }
+
+    aside h3 {
+        font-size: 20px;
+    }
+
+    aside p {
+        display: none;
+    }
+
+    .nav {
+        display: inline-block;
+        width: auto;
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    .sidefoot {
+        display: none;
+    }
+
+    main {
+        padding: 0 13px 15px;
+    }
+
+    header {
+        padding: 17px 0;
+        margin-bottom: 20px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    .intro {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .stat {
+        padding: 17px;
+    }
+
+    .stat strong {
+        font-size: 25px;
+    }
+
+    .table {
+        min-width: 600px;
+    }
+}
+
+@media (max-width: 400px) {
+    .nav {
+        padding: 8px;
+        font-size: 10px;
+    }
+
+    .user {
+        padding: 8px 10px;
+        font-size: 10px;
+    }
+}
+
+/* ================================
+   LOGIN SCREEN
+================================ */
+
+.login-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    background: linear-gradient(135deg, #eef2ff, #f5f3ff, #f8fafc);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 1000px;
+    min-height: 560px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 25px 70px rgba(31, 41, 90, 0.14);
+}
+
+.login-brand-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 55px;
+    color: #ffffff;
+    background: linear-gradient(145deg, #172554, #4338ca, #7c3aed);
+}
+
+.login-logo {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.login-tagline {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: #c7d2fe;
+    margin-bottom: 55px;
+}
+
+.login-brand-panel h1 {
+    font-size: 36px;
+    line-height: 1.25;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.login-brand-panel > p:last-child {
+    color: #e0e7ff;
+    line-height: 1.8;
+    max-width: 360px;
+}
+
+.login-form-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 55px;
+}
+
+.login-form-panel h2 {
+    font-size: 30px;
+    font-weight: 800;
+    color: #172554;
+    margin-bottom: 8px;
+}
+
+.login-form-panel .form-label {
+    font-weight: 600;
+    color: #334155;
+}
+
+.login-form-panel .form-control {
+    min-height: 48px;
+    border-radius: 10px;
+    border: 1px solid #dbe1ed;
+}
+
+.login-form-panel .form-control:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.login-form-panel .btn-primary {
+    min-height: 48px;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.login-footer {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 35px;
+}
+
+
+/* ================================
+   USER AND LOGOUT BUTTONS
+================================ */
+
+.user {
+    padding: 9px 15px;
+    background: #eef2ff;
+    color: #4338ca;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+#logoutBtn,
+#interviewerLogoutBtn {
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+
+/* ================================
+   INTERVIEWER PORTAL
+================================ */
+
+.interviewer-nav {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 13px 16px;
+    margin-bottom: 8px;
+    border: none;
+    border-radius: 10px;
+    color: #64748b;
+    background: transparent;
+    font-weight: 600;
+}
+
+.interviewer-nav.active {
+    color: #ffffff;
+    background: linear-gradient(100deg, #4f46e5, #7c3aed);
+}
+
+#interviewerApp .panel {
+    margin-bottom: 25px;
+}
+
+#interviewerApp .table {
+    vertical-align: middle;
+}
+
+#interviewerApp .table td {
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+
+/* ================================
+   RESPONSIVE LOGIN DESIGN
+================================ */
+
+@media (max-width: 768px) {
+    .login-screen {
+        padding: 15px;
+    }
+
+    .login-card {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+    }
+
+    .login-brand-panel {
+        padding: 30px;
+    }
+
+    .login-tagline {
+        margin-bottom: 25px;
+    }
+
+    .login-brand-panel h1 {
+        font-size: 28px;
+    }
+
+    .login-form-panel {
+        padding: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-screen {
+        padding: 10px;
+    }
+
+    .login-brand-panel,
+    .login-form-panel {
+        padding: 24px;
+    }
+
+    #hrApp header,
+    #interviewerApp header {
+        align-items: flex-start;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+}

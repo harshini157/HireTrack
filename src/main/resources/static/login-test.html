@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HireTrack Login Test</title>
+</head>
+<body>
+
+    <h2>HireTrack HR Login Test</h2>
+
+    <label>Email:</label>
+    <input type="email" id="email"
+           value="hr@hiretrack.com">
+
+    <br><br>
+
+    <label>Password:</label>
+    <input type="password" id="password"
+           value="Hr@12345">
+
+    <br><br>
+
+    <button type="button" onclick="login()">Login</button>
+
+    <h3 id="result">Waiting for login...</h3>
+
+    <script>
+        async function login() {
+            const result = document.getElementById("result");
+
+            result.innerText = "Checking login...";
+
+            try {
+                const response = await fetch("/api/auth/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    credentials: "same-origin",
+                    body: JSON.stringify({
+                        email: document.getElementById("email").value,
+                        password: document.getElementById("password").value
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    result.innerText = "Login failed: " + data.message;
+                    return;
+                }
+
+                const userResponse = await fetch("/api/auth/me", {
+                    credentials: "same-origin"
+                });
+
+                const userData = await userResponse.json();
+
+                result.innerText =
+                    "Login successful! " +
+                    "Name: " + userData.name +
+                    " | Role: " + userData.role;
+
+            } catch (error) {
+                result.innerText = "Error: " + error.message;
+            }
+        }
+    </script>
+
+</body>
+</html>

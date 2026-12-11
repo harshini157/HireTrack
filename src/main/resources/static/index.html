@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HireTrack</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/styles.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="login-screen">
+    <div class="login-card">
+
+        <div class="login-brand-panel">
+            <div class="login-logo">◉ HireTrack</div>
+            <p class="login-tagline">RECRUITMENT MANAGEMENT SYSTEM</p>
+            <h1>Build your team.<br>Find the right talent.</h1>
+            <p>Manage candidates, schedule interviews and make better hiring decisions with HireTrack.</p>
+        </div>
+
+        <div class="login-form-panel">
+            <h2>Welcome back!</h2>
+            <p class="text-muted">Sign in to continue to your workspace.</p>
+
+            <div id="loginError" class="alert alert-danger d-none"></div>
+
+            <form id="loginForm">
+                <div class="mb-3">
+                    <label for="loginEmail" class="form-label">Email address</label>
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        name="email"
+                        class="form-control"
+                        placeholder="Enter your email"
+                        autocomplete="username"
+                        required>
+                </div>
+
+                <div class="mb-4">
+                    <label for="loginPassword" class="form-label">Password</label>
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        name="password"
+                        class="form-control"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required>
+                </div>
+
+                <button type="submit" id="loginBtn" class="btn btn-primary w-100">
+                    Sign in
+                </button>
+            </form>
+
+            <p class="login-footer">HireTrack · Recruitment Workspace</p>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- HR PORTAL -->
+<div id="hrApp" class="d-none">
+    <div class="layout">
+
+        <aside>
+            <h3>◉ HireTrack</h3>
+            <p>RECRUITMENT</p>
+
+            <button data-view="dashboard" class="nav active">▦ Dashboard</button>
+            <button data-view="candidates" class="nav">♙ Candidates</button>
+            <button data-view="interviewers" class="nav">♧ Interviewers</button>
+            <button data-view="interviews" class="nav">▣ Interviews</button>
+            <button data-view="feedback" class="nav">★ Feedback</button>
+
+            <div class="sidefoot">
+                Interview scheduling<br>
+                <small>HR Workspace</small>
+            </div>
+        </aside>
+
+        <main>
+            <header>
+                <div>
+                    <small>RECRUITMENT WORKSPACE</small>
+                    <h1 id="title">Dashboard</h1>
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                    <span id="currentUser" class="user">HR Admin</span>
+                    <button id="logoutBtn" class="btn btn-outline-secondary btn-sm">
+                        Logout
+                    </button>
+                </div>
+            </header>
+
+            <div id="notice" class="alert d-none"></div>
+
+            <!-- HR DASHBOARD -->
+            <section id="view-dashboard" class="view">
+                <div class="intro">
+                    <div>
+                        <h2>Overview</h2>
+                        <p>Here's what's happening with your recruitment process.</p>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="show('interviews')">
+                        + Schedule interview
+                    </button>
+                </div>
+
+                <div id="stats" class="row g-3 mb-4"></div>
+
+                <div class="panel">
+                    <h4>Upcoming interviews</h4>
+
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Candidate</th>
+                                    <th>Position</th>
+                                    <th>Interviewer</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="dashRows"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- CANDIDATES -->
+            <section id="view-candidates" class="view d-none">
+                <div class="intro">
+                    <div>
+                        <h2>Candidates</h2>
+                        <p>Add and manage candidate profiles.</p>
+                    </div>
+                </div>
+
+                <div class="panel mb-4">
+                    <h4>Add candidate</h4>
+
+                    <form id="candidateForm" class="row g-3">
+                        <div class="col-md-4">
+                            <label>Full name *</label>
+                            <input name="fullName" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label>Email *</label>
+                            <input name="email" type="email" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label>Phone</label>
+                            <input name="phone" class="form-control">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label>Job role *</label>
+                            <input name="jobRole" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label>Status</label>
+                            <select name="status" class="form-select">
+                                <option>Pending</option>
+                                <option>Interview Scheduled</option>
+                                <option>Selected</option>
+                                <option>Rejected</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3 d-flex align-items-end">
+                            <button class="btn btn-primary w-100">Save candidate</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <h4>Candidate list</h4>
+
+                    <input id="search" class="form-control search mb-3"
+                           placeholder="Search candidates">
+
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Position</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="candidateRows"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- INTERVIEWERS -->
+            <section id="view-interviewers" class="view d-none">
+                <div class="intro">
+                    <div>
+                        <h2>Interviewers</h2>
+                        <p>Manage interviewers and their specializations.</p>
+                    </div>
+                </div>
+
+                <div class="panel mb-4">
+                    <h4>Add interviewer</h4>
+
+                    <form id="interviewerForm" class="row g-3">
+                        <div class="col-md-4">
+                            <label>Full name *</label>
+                            <input name="fullName" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label>Email *</label>
+                            <input name="email" type="email" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label>Specialization *</label>
+                            <input name="specialization" class="form-control" required>
+                        </div>
+
+                        <div class="col-12">
+                            <button class="btn btn-primary">Save interviewer</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <h4>Interviewer list</h4>
+
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Specialization</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="hrInterviewerRows"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- INTERVIEWS -->
+            <section id="view-interviews" class="view d-none">
+                <div class="intro">
+                    <div>
+                        <h2>Interviews</h2>
+                        <p>Schedule interviews and prevent overlapping bookings.</p>
+                    </div>
+                </div>
+
+                <div class="panel mb-4">
+                    <h4>Schedule an interview</h4>
+
+                    <form id="interviewForm" class="row g-3">
+                        <div class="col-md-6">
+                            <label>Candidate *</label>
+                            <select id="candidateId" name="candidateId"
+                                    class="form-select" required></select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label>Interviewer *</label>
+                            <select id="interviewerId" name="interviewerId"
+                                    class="form-select" required></select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label>Round</label>
+                            <select name="roundName" class="form-select">
+                                <option>Technical</option>
+                                <option>HR</option>
+                                <option>Managerial</option>
+                                <option>Final</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label>Start time *</label>
+                            <input type="datetime-local" name="startTime"
+                                   class="form-control" required>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label>End time *</label>
+                            <input type="datetime-local" name="endTime"
+                                   class="form-control" required>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label>Mode</label>
+                            <select name="mode" class="form-select">
+                                <option>Online</option>
+                                <option>In person</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-8">
+                            <label>Meeting link (optional)</label>
+                            <input name="meetingLink" class="form-control">
+                        </div>
+
+                        <div class="col-12">
+                            <button class="btn btn-primary">Confirm interview</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <h4>All interviews</h4>
+
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Candidate</th>
+                                    <th>Interviewer</th>
+                                    <th>Round</th>
+                                    <th>Date/time</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="interviewRows"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- HR FEEDBACK -->
+            <section id="view-feedback" class="view d-none">
+                <div class="intro">
+                    <div>
+                        <h2>Interview Feedback</h2>
+                        <p>Review feedback submitted by interviewers.</p>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h4>Submitted feedback</h4>
+
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Candidate</th>
+                                    <th>Position</th>
+                                    <th>Interviewer</th>
+                                    <th>Round</th>
+                                    <th>Ratings</th>
+                                    <th>Recommendation</th>
+                                    <th>Comments</th>
+                                    <th>Submitted at</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="feedbackRows">
+                                <tr>
+                                    <td colspan="8">Feedback will appear here.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <footer>HireTrack · Interview scheduling system</footer>
+        </main>
+    </div>
+</div>
+
+
+<!-- INTERVIEWER PORTAL -->
+<div id="interviewerApp" class="d-none">
+    <div class="layout">
+
+        <aside>
+            <h3>◉ HireTrack</h3>
+            <p>INTERVIEWER WORKSPACE</p>
+
+            <button class="interviewer-nav active" type="button">
+                ▣ My Interviews
+            </button>
+
+            <div class="sidefoot">
+                Interview workspace<br>
+                <small>Interviewer Portal</small>
+            </div>
+        </aside>
+
+        <main>
+            <header>
+                <div>
+                    <small>INTERVIEWER WORKSPACE</small>
+                    <h1>My Interviews</h1>
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                    <span id="interviewerName" class="user">Interviewer</span>
+                    <button id="interviewerLogoutBtn"
+                            class="btn btn-outline-secondary btn-sm">
+                        Logout
+                    </button>
+                </div>
+            </header>
+
+            <div id="interviewerNotice" class="alert d-none"></div>
+
+            <div class="intro">
+                <div>
+                    <h2>Assigned interviews</h2>
+                    <p>View your scheduled interviews and candidate details.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h4>My interview schedule</h4>
+
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Candidate</th>
+                                <th>Position</th>
+                                <th>Round</th>
+                                <th>Date &amp; Time</th>
+                                <th>Mode</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="interviewerRows">
+                            <tr>
+                                <td colspan="6">Your interviews will appear here.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- INTERVIEWER FEEDBACK FORM -->
+            <div class="panel mt-4">
+                <h4>Submit Interview Feedback</h4>
+                <p class="text-muted">Submit feedback for an interview marked as Completed.</p>
+
+                <div id="feedbackFormNotice" class="alert d-none"></div>
+
+                <form id="feedbackForm" class="row g-3">
+                    <div class="col-12">
+                        <label for="feedbackInterviewId" class="form-label">
+                            Completed interview *
+                        </label>
+
+                        <select id="feedbackInterviewId" name="interviewId"
+                                class="form-select" required>
+                            <option value="">Select a completed interview</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="technicalRating" class="form-label">
+                            Technical rating *
+                        </label>
+
+                        <select id="technicalRating" name="technicalRating"
+                                class="form-select" required>
+                            <option value="">Select rating</option>
+                            <option value="1">1 - Poor</option>
+                            <option value="2">2 - Below average</option>
+                            <option value="3">3 - Average</option>
+                            <option value="4">4 - Good</option>
+                            <option value="5">5 - Excellent</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="communicationRating" class="form-label">
+                            Communication rating *
+                        </label>
+
+                        <select id="communicationRating" name="communicationRating"
+                                class="form-select" required>
+                            <option value="">Select rating</option>
+                            <option value="1">1 - Poor</option>
+                            <option value="2">2 - Below average</option>
+                            <option value="3">3 - Average</option>
+                            <option value="4">4 - Good</option>
+                            <option value="5">5 - Excellent</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="problemSolvingRating" class="form-label">
+                            Problem-solving rating *
+                        </label>
+
+                        <select id="problemSolvingRating" name="problemSolvingRating"
+                                class="form-select" required>
+                            <option value="">Select rating</option>
+                            <option value="1">1 - Poor</option>
+                            <option value="2">2 - Below average</option>
+                            <option value="3">3 - Average</option>
+                            <option value="4">4 - Good</option>
+                            <option value="5">5 - Excellent</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="recommendation" class="form-label">
+                            Recommendation *
+                        </label>
+
+                        <select id="recommendation" name="recommendation"
+                                class="form-select" required>
+                            <option value="">Select recommendation</option>
+                            <option value="Selected">Selected</option>
+                            <option value="Rejected">Rejected</option>
+                            <option value="On Hold">On Hold</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12">
+                        <label for="feedbackComments" class="form-label">
+                            Comments
+                        </label>
+
+                        <textarea id="feedbackComments" name="comments"
+                                  class="form-control" rows="4" maxlength="2000"
+                                  placeholder="Enter interview observations and feedback"></textarea>
+                    </div>
+
+                    <div class="col-12">
+                        <button type="submit" id="submitFeedbackBtn" class="btn btn-primary">
+                            Submit Feedback
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <footer>HireTrack · Interviewer workspace</footer>
+        </main>
+    </div>
+</div>
+
+
+<script src="/app.js"></script>
+</body>
+</html>
